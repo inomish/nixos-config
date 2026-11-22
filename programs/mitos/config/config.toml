@@ -8,6 +8,9 @@ default-yank-register = "+"
 cursor-shape.insert = "bar"
 icons = true
 
+[editor.clipboard]
+provider = "wayland"
+
 [editor.inline-diagnostics]
 other-lines = "info"
 
