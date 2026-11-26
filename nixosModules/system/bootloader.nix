@@ -1,4 +1,4 @@
-{...}: {
+{pkgs, ...}: {
   boot = {
     loader = {
       efi.canTouchEfiVariables = true;
@@ -8,5 +8,7 @@
         configurationLimit = 5;
       };
     };
+    kernelParams = ["amdgpu.dcdebugmask=0x10"];
+    kernelPackages = pkgs.linuxPackages_latest;
   };
 }

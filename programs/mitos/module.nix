@@ -6,7 +6,6 @@
   environment.systemPackages = with pkgs; [
     (import ./default.nix {inherit pkgs inputs;})
 
-    
     # Go
     gopls
     golangci-lint-langserver
@@ -37,5 +36,9 @@
     docker-language-server
     dockerfmt
     docker-compose-language-service
+
+    # Godot
+    nmap
+    gdtoolkit_4
   ];
 }

@@ -32,6 +32,7 @@ in {
       ../../programs/fish.nix
       ../../programs/tailscale.nix
       ../../programs/tmux.nix
+      ../../programs/gamedev.nix
     ];
   };
 }

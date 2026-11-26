@@ -97,3 +97,8 @@ args = ["-"]
 [language-server.yaml-language-server]
 command = "yaml-language-server"
 args = ["--stdio"]
+
+# GDScript
+[[language]]
+name = "gdscript"
+auto-format = true
