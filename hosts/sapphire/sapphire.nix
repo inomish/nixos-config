@@ -36,7 +36,7 @@ in {
       ../../programs/tmux.nix
       ../../programs/nautilus.nix
       ../../programs/fish.nix
-      ../../programs/aseprite.nix
+      ../../programs/gamedev.nix
     ];
   };
 }

@@ -11,10 +11,6 @@
       url = "github:nix-community/nix-wrapper-modules";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    helix-plugins = {
-      url = "github:maxschipper/helix-plugins-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     mocktail = {
       url = "github:CoderDayton/nightcap";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -35,12 +31,15 @@
       url = "https://raw.githubusercontent.com/connorholyday/nord-kitty/master/nord.conf";
       flake = false;
     };
+    helium = {
+      url = "github:amaanq/helium-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs @ {self, ...}: let
     defaultModules = with inputs; [
       hjem.nixosModules.default
-      helix-plugins.nixosModules.default
     ];
     mkHost = path: let
       hostConfigs = (import path {inherit inputs self;}).nixosConfigurations;

@@ -1,12 +1,20 @@
-{pkgs, ...}: {
+{
+  inputs,
+  pkgs,
+  ...
+}: let
+  webstore = "https://clients2.google.com/service/update2/crx?prodversion=999.0.0.0";
+
+  helium = pkgs.callPackage "${inputs.helium}/package.nix" {withWidevine = true;};
+in {
   programs.chromium = {
     enable = true;
 
     homepageLocation = "https://www.duckduckgo.com/";
 
     extensions = [
-      "nngceckbapebfimnlniiiahkandclblb;https://clients2.google.com/service/update2/crx" # bitwarden
-      "bihgaolammfihpmkpphbngkhdelcnkfa;https://clients2.google.com/service/update2/crx" # middle click scroll
+      "nngceckbapebfimnlniiiahkandclblb;${webstore}" # bitwarden
+      "bihgaolammfihpmkpphbngkhdelcnkfa;${webstore}" # middle click scroll
     ];
 
     extraOpts = {
@@ -49,5 +57,5 @@
       ];
     };
   };
-  environment.systemPackages = [pkgs.brave-origin];
+  environment.systemPackages = [helium];
 }
