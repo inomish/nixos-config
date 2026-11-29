@@ -1,45 +1,11 @@
 {
-  inputs = {
-    nixpkgs = {
-      url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.xz";
-    };
-    hjem = {
-      url = "github:feel-co/hjem";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    wrapper-modules = {
-      url = "github:nix-community/nix-wrapper-modules";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    mocktail = {
-      url = "github:CoderDayton/nightcap";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    helix = {
-      url = "github:inomish/helix/steel-event-system";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    mitos = {
-      url = "github:mitos-editor/mitos";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    nord-tmux = {
-      url = "github:nordtheme/tmux";
-      flake = false;
-    };
-    kitty-nord = {
-      url = "https://raw.githubusercontent.com/connorholyday/nord-kitty/master/nord.conf";
-      flake = false;
-    };
-    helium = {
-      url = "github:amaanq/helium-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-  };
-
-  outputs = inputs @ {self, ...}: let
+  outputs = {self, ...}: let
+    inputs = import ./.tack // {inherit self;};
     defaultModules = with inputs; [
       hjem.nixosModules.default
+      ({pkgs, ...}: {
+        environment.systemPackages = [pkgs.tack];
+      })
     ];
     mkHost = path: let
       hostConfigs = (import path {inherit inputs self;}).nixosConfigurations;

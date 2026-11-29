@@ -6,7 +6,7 @@
   kittyWrapped = inputs.wrapper-modules.wrappers.kitty.wrap {
     inherit pkgs;
     settings = {
-      include = "${inputs.kitty-nord}";
+      include = "${inputs.kitty-nord}/nord.conf";
       cursor_shape = "beam";
 
       confirm_os_window_close = "0";

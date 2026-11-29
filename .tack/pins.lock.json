@@ -1,0 +1,72 @@
+{
+  "helium": {
+    "type": "github",
+    "owner": "amaanq",
+    "repo": "helium-flake",
+    "rev": "8f978b543fe1863c84c543d379c543b21eacbb0e",
+    "narHash": "sha256-Qwy97hBOaFd1Om3X3vEJ73rYO1vb9hJk6Zbt4GJqH5o=",
+    "lastModified": 1795732087
+  },
+  "helix": {
+    "type": "github",
+    "owner": "inomish",
+    "repo": "helix",
+    "rev": "7c145ad831eaa24c160c955b866c28fb8bf4dccc",
+    "narHash": "sha256-PQ+qLxyMWoDe5x7k9S37blr6dje6tcu2yn8MeggBBQk=",
+    "lastModified": 1790876921
+  },
+  "hjem": {
+    "type": "github",
+    "owner": "feel-co",
+    "repo": "hjem",
+    "rev": "d18b69ac5007602089b91714c194ce77dab7d10a",
+    "narHash": "sha256-1pa5tFqUKFkUtAap+wqET93Zvjc11lSN6EUeCXpk4yY=",
+    "lastModified": 1795817280
+  },
+  "kitty-nord": {
+    "type": "github",
+    "owner": "connorholyday",
+    "repo": "nord-kitty",
+    "rev": "3a819c1f207cd2f98a6b7c7f9ebf1c60da91c9e9",
+    "narHash": "sha256-Zbmrp2sQO0upkQ6Gtt5O4SLzPhovUDQNjvM0x8v2a0g=",
+    "lastModified": 1617697207
+  },
+  "mitos": {
+    "type": "github",
+    "owner": "mitos-editor",
+    "repo": "mitos",
+    "rev": "8171aa7d8a916dc5188ae6ca34c560dfdd7daa49",
+    "narHash": "sha256-GRjwiAuLg2lzvyGmztC3ttMFlh5H7wxegCqimCmU+KA=",
+    "lastModified": 1795902885
+  },
+  "mocktail": {
+    "type": "github",
+    "owner": "CoderDayton",
+    "repo": "nightcap",
+    "rev": "1dfd686b03ed4a46ab063d1f6d662be181bcedff",
+    "narHash": "sha256-DKNRSMX/N/tAhsh7k+QtQiv+e5f+DexKmIWynw7HO64=",
+    "lastModified": 1795918654
+  },
+  "nixpkgs": {
+    "type": "tarball",
+    "url": "https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1132187.9de57ddbd4f8/nixexprs.tar.xz",
+    "rev": "9de57ddbd4f8f6001f08020a2db0187e2e499888",
+    "narHash": "sha256-1uN1gTtgKX8yFU7r9oRTc9s+zfah6gVDmqkAItURGeg="
+  },
+  "nord-tmux": {
+    "type": "github",
+    "owner": "nordtheme",
+    "repo": "tmux",
+    "rev": "f7b6da07ab55fe32ee5f7d62da56d8e5ac691a92",
+    "narHash": "sha256-mcmVYNWOUoQLiu4eM/EUudRg67Gcou13xuC6zv9aMKA=",
+    "lastModified": 1683146574
+  },
+  "wrapper-modules": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "nix-wrapper-modules",
+    "rev": "58ec472d2543308372934a74323efc0b5546922b",
+    "narHash": "sha256-99m27qaukQ/o9YZfuINO74MfK3lFk3+HesgvYATZeZI=",
+    "lastModified": 1795944429
+  }
+}
