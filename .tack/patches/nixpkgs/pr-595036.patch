@@ -1,0 +1,136 @@
+diff --git a/pkgs/by-name/ni/nightcap/package.nix b/pkgs/by-name/ni/nightcap/package.nix
+new file mode 100644
+index 0000000000000..6806e61dd0c5e
+--- /dev/null
++++ b/pkgs/by-name/ni/nightcap/package.nix
+@@ -0,0 +1,130 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  git,
++  lld,
++  ninja,
++  pkg-config,
++  vulkan-headers,
++  makeWrapper,
++  capstone,
++  curl,
++  fontconfig,
++  gamemode,
++  glib,
++  glib-networking,
++  gtk4,
++  hicolor-icon-theme,
++  libadwaita,
++  elfutils,
++  ffmpeg,
++  libglvnd,
++  libplacebo,
++  libpng,
++  libsecret,
++  libsoup_3,
++  libutf8proc,
++  libyaml,
++  minizip,
++  nlohmann_json,
++  openssl,
++  sdl3,
++  sdl3-ttf,
++  vulkan-loader,
++  webkitgtk_6_0,
++  zlib,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "nightcap";
++  version = "0.5.5";
++
++  src = fetchFromGitHub {
++    owner = "CoderDayton";
++    repo = "${finalAttrs.pname}";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-XcOjHjJahXudeiIZswh8utAvpW42tBFoC/luDeqsOLc=";
++  };
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    cmake
++    git
++    lld
++    ninja
++    pkg-config
++    vulkan-headers
++    makeWrapper
++  ];
++
++  buildInputs = [
++    capstone
++    curl
++    fontconfig
++    # Loaded with dlmopen at runtime. Keeping it here also adds libgamemode.so.0
++    # to the wrapped binaries.
++    gamemode
++    glib
++    glib-networking
++    gtk4
++    hicolor-icon-theme
++    libadwaita
++    elfutils
++    ffmpeg
++    libglvnd
++    libplacebo
++    libpng
++    libsecret
++    libsoup_3
++    libutf8proc
++    libyaml
++    minizip
++    nlohmann_json
++    openssl
++    sdl3
++    sdl3-ttf
++    vulkan-loader
++    webkitgtk_6_0
++    zlib
++  ];
++
++  preConfigure = ''
++    rm -rf third_party/Vulkan-Headers
++    cp -r --no-preserve=mode ${vulkan-headers.src} third_party/Vulkan-Headers
++  '';
++
++  # nixpkgs installs the header we need under include/libutf8proc
++  NIX_CFLAGS_COMPILE = "-I${libutf8proc}/include/libutf8proc";
++
++  cmakeFlags = [
++    "-DCMAKE_BUILD_TYPE=Release"
++    "-DCMAKE_INSTALL_LIBDIR=lib"
++    "-DMOCKTAIL_DEFAULT_COMPATIBILITY_MANIFEST=${placeholder "out"}/share/mocktail/metadata/roblox_compatibility.json"
++    "-DMOCKTAIL_DEFAULT_SIGNING_TRUST_MANIFEST=${placeholder "out"}/share/mocktail/metadata/roblox_signing_certificates.json"
++    "-DMOCKTAIL_DEFAULT_DOWNLOAD_SOURCES_MANIFEST=${placeholder "out"}/share/mocktail/metadata/roblox_download_sources.json"
++    "-DBUILD_TESTING=OFF"
++  ];
++
++  postInstall = ''
++    for binary in $out/bin/*; do
++      wrapProgram "$binary" --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath finalAttrs.buildInputs} --prefix GIO_EXTRA_MODULES : "${glib-networking}/lib/gio/modules"
++    done
++  '';
++
++  fixupPhase = ''
++    install -Dm644 ${finalAttrs.src}/LICENSE "$out/share/licenses/${finalAttrs.pname}/LICENSE"
++  '';
++
++  meta = with lib; {
++    description = "Android x86-64 Roblox compatibility runtime for Linux";
++    homepage = "https://github.com/CoderDayton/nightcap";
++    changelog = "https://github.com/CoderDayton/nightcap/releases/tag/v${finalAttrs.version}";
++    license = licenses.asl20;
++    platforms = platforms.unix;
++    maintainers = with lib.maintainers; [ inomish ];
++    mainProgram = "mocktail";
++  };
++})

@@ -27,15 +27,13 @@ nixpkgs = "nixpkgs"
 
 [inputs.nixpkgs]
 url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.xz"
+patches = ["https://github.com/NixOS/nixpkgs/pull/595036"]
 
 [inputs.hjem]
 url = "github:feel-co/hjem"
 
 [inputs.wrapper-modules]
 url = "github:nix-community/nix-wrapper-modules"
-
-[inputs.mocktail]
-url = "github:CoderDayton/nightcap"
 
 [inputs.helix]
 url = "github:inomish/helix/steel-event-system"

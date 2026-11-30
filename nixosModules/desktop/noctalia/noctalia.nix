@@ -10,7 +10,16 @@
   };
   environment.systemPackages = with pkgs; [
     gpu-screen-recorder
+    gnome-network-displays
   ];
+
+  networking.networkmanager.enable = true;
+
+  networking.firewall = {
+    allowedTCPPorts = [7236 7250];
+    allowedUDPPorts = [7236 5353];
+  };
+
   hjem = {
     clobberByDefault = true;
     users."${flakeConfig.username}" = {
