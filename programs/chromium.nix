@@ -1,11 +1,5 @@
-{
-  inputs,
-  pkgs,
-  ...
-}: let
+{pkgs, ...}: let
   webstore = "https://clients2.google.com/service/update2/crx?prodversion=999.0.0.0";
-
-  helium = pkgs.callPackage "${inputs.helium}/package.nix" {withWidevine = true;};
 in {
   programs.chromium = {
     enable = true;
@@ -57,5 +51,5 @@ in {
       ];
     };
   };
-  environment.systemPackages = [helium];
+  environment.systemPackages = [pkgs.brave-origin];
 }

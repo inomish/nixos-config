@@ -1,8 +1,23 @@
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5804,6 +5804,11 @@
+     email = "jupiter@m.rdis.dev";
+     name = "Scott Little";
+   };
++  coderdayton = {
++    name = "vii";
++    github = "CoderDayton";
++    githubId = 10456570;
++  };
+   coderofsalvation = {
+     github = "coderofsalvation";
+     githubId = 180068;
 diff --git a/pkgs/by-name/ni/nightcap/package.nix b/pkgs/by-name/ni/nightcap/package.nix
 new file mode 100644
 --- /dev/null
 +++ b/pkgs/by-name/ni/nightcap/package.nix
-@@ -0,0 +1,130 @@
+@@ -0,0 +1,129 @@
 +{
 +  lib,
 +  stdenv,
@@ -49,7 +64,8 @@ new file mode 100644
 +    owner = "CoderDayton";
 +    repo = "${finalAttrs.pname}";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-XcOjHjJahXudeiIZswh8utAvpW42tBFoC/luDeqsOLc=";
++    fetchSubmodules = true;
++    hash = "sha256-fYzyHWjyKFEWNwosUAw5a8Z/KtvRqIrpsler18az9V8=";
 +  };
 +
 +  __structuredAttrs = true;
@@ -96,13 +112,8 @@ new file mode 100644
 +    zlib
 +  ];
 +
-+  preConfigure = ''
-+    rm -rf third_party/Vulkan-Headers
-+    cp -r --no-preserve=mode ${vulkan-headers.src} third_party/Vulkan-Headers
-+  '';
-+
 +  # nixpkgs installs the header we need under include/libutf8proc
-+  NIX_CFLAGS_COMPILE = "-I${libutf8proc}/include/libutf8proc";
++  env.NIX_CFLAGS_COMPILE = "-I${libutf8proc}/include/libutf8proc";
 +
 +  cmakeFlags = [
 +    "-DCMAKE_BUILD_TYPE=Release"
@@ -128,8 +139,11 @@ new file mode 100644
 +    homepage = "https://github.com/CoderDayton/nightcap";
 +    changelog = "https://github.com/CoderDayton/nightcap/releases/tag/v${finalAttrs.version}";
 +    license = licenses.asl20;
-+    platforms = platforms.unix;
-+    maintainers = with lib.maintainers; [ inomish ];
++    platforms = platforms.linux;
++    maintainers = with lib.maintainers; [
++      inomish
++      coderdayton
++    ];
 +    mainProgram = "mocktail";
 +  };
 +})

@@ -1,6 +1,5 @@
 {
   "$declared": {
-    "helium": "github:amaanq/helium-flake",
     "helix": "github:inomish/helix/steel-event-system",
     "hjem": "github:feel-co/hjem",
     "kitty-nord": "github:connorholyday/nord-kitty",
@@ -8,14 +7,6 @@
     "nixpkgs": "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.xz",
     "nord-tmux": "github:nordtheme/tmux",
     "wrapper-modules": "github:nix-community/nix-wrapper-modules"
-  },
-  "helium": {
-    "type": "github",
-    "owner": "amaanq",
-    "repo": "helium-flake",
-    "rev": "8f978b543fe1863c84c543d379c543b21eacbb0e",
-    "narHash": "sha256-Qwy97hBOaFd1Om3X3vEJ73rYO1vb9hJk6Zbt4GJqH5o=",
-    "lastModified": 1795732087
   },
   "helix": {
     "type": "github",
@@ -29,9 +20,9 @@
     "type": "github",
     "owner": "feel-co",
     "repo": "hjem",
-    "rev": "fa81f6cd4e5b8b99553643c9f018202f6ffe6a2d",
-    "narHash": "sha256-etbb30xGGTeky3uxUzCBcdxU0FF3tBSZW4FRy/c7YvQ=",
-    "lastModified": 1796006757,
+    "rev": "ac916fbd74489f393eace13ad36e46c780cee273",
+    "narHash": "sha256-3baDGAqh9WHnXmWUvf/lAuwhY0+yIeNYvGhOcfUg7cw=",
+    "lastModified": 1796127263,
     "public": true
   },
   "kitty-nord": {
@@ -46,30 +37,31 @@
     "type": "github",
     "owner": "mitos-editor",
     "repo": "mitos",
-    "rev": "8171aa7d8a916dc5188ae6ca34c560dfdd7daa49",
-    "narHash": "sha256-GRjwiAuLg2lzvyGmztC3ttMFlh5H7wxegCqimCmU+KA=",
-    "lastModified": 1795902885
+    "rev": "e2e9f14c6a3f3b7ed61d875101b1f2c38922bbfd",
+    "narHash": "sha256-HtrMqOuaQLHWQC19iDIzeT+3iXjlmqDneetsY3Ac4/k=",
+    "lastModified": 1796240181,
+    "public": true
   },
   "nixpkgs": {
     "type": "tarball",
-    "url": "https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1132592.d9479961b0aa/nixexprs.tar.xz?lastModified=1795959198&rev=d9479961b0aad699cf4ab2f6b5b4d8751dabeaea",
-    "rev": "d9479961b0aad699cf4ab2f6b5b4d8751dabeaea",
-    "narHash": "sha256-5EFZaov0q2rc2+iyo6SZwY8qZcJ/TjB0v9i/UniJoZI=",
-    "lastModified": 1795959198,
+    "url": "https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1133810.478c8314389e/nixexprs.tar.xz?lastModified=1796090349&rev=478c8314389ef60a6286b825d8ab363ab62f73bd",
+    "rev": "478c8314389ef60a6286b825d8ab363ab62f73bd",
+    "narHash": "sha256-Nk+eBvdls+yiU9jMbA5oNgWcqnMhd3heBx+e1hha4UI=",
+    "lastModified": 1796090349,
     "patched": {
-      "path": "/nix/store/qgjjbiq6yd64gjwaclhrksqwcqmf1sm5-source",
-      "narHash": "sha256-WONvxQUcg4Qy3qZ051+j1f9JdAxgJ3zGhmArHd/Z/BU=",
-      "lastModified": 1795959198,
+      "path": "/nix/store/c03cb94k5ys30r9bzam1nm0bhqrlrs7n-source",
+      "narHash": "sha256-Bv6Bkn6p48h92sIlbLcw/dlwaNtZaM1dPq145LkDLrk=",
+      "lastModified": 1796090349,
       "patches": [
         {
           "source": "https://github.com/NixOS/nixpkgs/pull/595036",
           "url": "https://github.com/NixOS/nixpkgs/pull/595036",
           "file": "patches/nixpkgs/pr-595036.patch",
-          "sha256": "fc6c4fedbcd25d71aeb6df680acb3438252a90cd049fe0240cefae7b38b4e4b8",
-          "head": "809eb7b5585d8f4fb20052ab059bdd6b7679621a"
+          "sha256": "fc989169f4fd572da5a2fcf9e2531aed7a54701b5676cfc358781a93b55c68fd",
+          "head": "47a9e2eef6ec508b6a28d6e49c23efbe23461806"
         }
       ],
-      "diff": "0490ae2e468e324485bc80d05c813b59000596ac34033d284baa0c3c257a6c1b"
+      "diff": "3ea0851a14f9cc301430b04668d9913d60db35bfe7de83b57c052017f3d7362a"
     }
   },
   "nord-tmux": {
@@ -84,8 +76,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "nix-wrapper-modules",
-    "rev": "58ec472d2543308372934a74323efc0b5546922b",
-    "narHash": "sha256-99m27qaukQ/o9YZfuINO74MfK3lFk3+HesgvYATZeZI=",
-    "lastModified": 1795944429
+    "rev": "435c4e34a9408a7d07dc9704f92ebea82b17862f",
+    "narHash": "sha256-pXv3E8ei4Hsd1l3NottmyyRiLNwCrBXjzN39jmhu2Ms=",
+    "lastModified": 1796137493,
+    "public": true
   }
 }

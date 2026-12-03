@@ -16,8 +16,8 @@
   networking.networkmanager.enable = true;
 
   networking.firewall = {
-    allowedTCPPorts = [7236 7250];
-    allowedUDPPorts = [7236 5353];
+    allowedTCPPorts = [7236 7250 53317];
+    allowedUDPPorts = [7236 5353 53317];
   };
 
   hjem = {

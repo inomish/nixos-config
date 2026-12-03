@@ -1,9 +1,25 @@
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 136bd6ef46454a..f940fc05b88c8a 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5804,6 +5804,11 @@
+     email = "jupiter@m.rdis.dev";
+     name = "Scott Little";
+   };
++  coderdayton = {
++    name = "vii";
++    github = "CoderDayton";
++    githubId = 10456570;
++  };
+   coderofsalvation = {
+     github = "coderofsalvation";
+     githubId = 180068;
 diff --git a/pkgs/by-name/ni/nightcap/package.nix b/pkgs/by-name/ni/nightcap/package.nix
 new file mode 100644
-index 0000000000000..6806e61dd0c5e
+index 00000000000000..ee1fae2c097166
 --- /dev/null
 +++ b/pkgs/by-name/ni/nightcap/package.nix
-@@ -0,0 +1,130 @@
+@@ -0,0 +1,129 @@
 +{
 +  lib,
 +  stdenv,
@@ -50,7 +66,8 @@ index 0000000000000..6806e61dd0c5e
 +    owner = "CoderDayton";
 +    repo = "${finalAttrs.pname}";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-XcOjHjJahXudeiIZswh8utAvpW42tBFoC/luDeqsOLc=";
++    fetchSubmodules = true;
++    hash = "sha256-fYzyHWjyKFEWNwosUAw5a8Z/KtvRqIrpsler18az9V8=";
 +  };
 +
 +  __structuredAttrs = true;
@@ -97,13 +114,8 @@ index 0000000000000..6806e61dd0c5e
 +    zlib
 +  ];
 +
-+  preConfigure = ''
-+    rm -rf third_party/Vulkan-Headers
-+    cp -r --no-preserve=mode ${vulkan-headers.src} third_party/Vulkan-Headers
-+  '';
-+
 +  # nixpkgs installs the header we need under include/libutf8proc
-+  NIX_CFLAGS_COMPILE = "-I${libutf8proc}/include/libutf8proc";
++  env.NIX_CFLAGS_COMPILE = "-I${libutf8proc}/include/libutf8proc";
 +
 +  cmakeFlags = [
 +    "-DCMAKE_BUILD_TYPE=Release"
@@ -129,8 +141,11 @@ index 0000000000000..6806e61dd0c5e
 +    homepage = "https://github.com/CoderDayton/nightcap";
 +    changelog = "https://github.com/CoderDayton/nightcap/releases/tag/v${finalAttrs.version}";
 +    license = licenses.asl20;
-+    platforms = platforms.unix;
-+    maintainers = with lib.maintainers; [ inomish ];
++    platforms = platforms.linux;
++    maintainers = with lib.maintainers; [
++      inomish
++      coderdayton
++    ];
 +    mainProgram = "mocktail";
 +  };
 +})

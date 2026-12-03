@@ -33,6 +33,9 @@ in {
       ../../programs/tailscale.nix
       ../../programs/tmux.nix
       ../../programs/gamedev.nix
+      {
+        services.flatpak.enable = true;
+      }
     ];
   };
 }

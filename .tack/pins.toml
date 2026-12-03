@@ -41,9 +41,6 @@ url = "github:inomish/helix/steel-event-system"
 [inputs.mitos]
 url = "github:mitos-editor/mitos"
 
-[inputs.helium]
-url = "github:amaanq/helium-flake"
-
 [inputs.kitty-nord]
 url = "github:connorholyday/nord-kitty"
 type = "fetch"
