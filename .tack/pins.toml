@@ -27,19 +27,13 @@ nixpkgs = "nixpkgs"
 
 [inputs.nixpkgs]
 url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.xz"
-patches = ["https://github.com/NixOS/nixpkgs/pull/595036"]
+patches = ["https://github.com/NixOS/nixpkgs/pull/595036", "https://github.com/NixOS/nixpkgs/pull/576743"]
 
 [inputs.hjem]
 url = "github:feel-co/hjem"
 
 [inputs.wrapper-modules]
 url = "github:nix-community/nix-wrapper-modules"
-
-[inputs.helix]
-url = "github:inomish/helix/steel-event-system"
-
-[inputs.mitos]
-url = "github:mitos-editor/mitos"
 
 [inputs.kitty-nord]
 url = "github:connorholyday/nord-kitty"
@@ -48,3 +42,6 @@ type = "fetch"
 [inputs.nord-tmux]
 url = "github:nordtheme/tmux"
 type = "fetch"
+
+[inputs.cachyos]
+url = "github:xddxdd/nix-cachyos-kernel"

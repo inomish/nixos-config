@@ -1,28 +1,28 @@
 {
   "$declared": {
-    "helix": "github:inomish/helix/steel-event-system",
+    "cachyos": "github:xddxdd/nix-cachyos-kernel",
     "hjem": "github:feel-co/hjem",
     "kitty-nord": "github:connorholyday/nord-kitty",
-    "mitos": "github:mitos-editor/mitos",
     "nixpkgs": "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.xz",
     "nord-tmux": "github:nordtheme/tmux",
     "wrapper-modules": "github:nix-community/nix-wrapper-modules"
   },
-  "helix": {
+  "cachyos": {
     "type": "github",
-    "owner": "inomish",
-    "repo": "helix",
-    "rev": "7c145ad831eaa24c160c955b866c28fb8bf4dccc",
-    "narHash": "sha256-PQ+qLxyMWoDe5x7k9S37blr6dje6tcu2yn8MeggBBQk=",
-    "lastModified": 1790876921
+    "owner": "xddxdd",
+    "repo": "nix-cachyos-kernel",
+    "rev": "f1f1afcb06e6b9bb4cbda17dc00450a29f74af2f",
+    "narHash": "sha256-9gLehG6zDSVmPszX+BZCTvOIrLkd9htHNTCQiqBMgPs=",
+    "lastModified": 1796626300,
+    "public": true
   },
   "hjem": {
     "type": "github",
     "owner": "feel-co",
     "repo": "hjem",
-    "rev": "ac916fbd74489f393eace13ad36e46c780cee273",
-    "narHash": "sha256-3baDGAqh9WHnXmWUvf/lAuwhY0+yIeNYvGhOcfUg7cw=",
-    "lastModified": 1796127263,
+    "rev": "1b32026163d76a9a4c7825aaf0f1a350babb21d3",
+    "narHash": "sha256-Mg1C5oy6BBuDm9rPtVSLp0MtwaAvqhRV6kK5SMXQ1MU=",
+    "lastModified": 1796609731,
     "public": true
   },
   "kitty-nord": {
@@ -33,35 +33,33 @@
     "narHash": "sha256-Zbmrp2sQO0upkQ6Gtt5O4SLzPhovUDQNjvM0x8v2a0g=",
     "lastModified": 1617697207
   },
-  "mitos": {
-    "type": "github",
-    "owner": "mitos-editor",
-    "repo": "mitos",
-    "rev": "e2e9f14c6a3f3b7ed61d875101b1f2c38922bbfd",
-    "narHash": "sha256-HtrMqOuaQLHWQC19iDIzeT+3iXjlmqDneetsY3Ac4/k=",
-    "lastModified": 1796240181,
-    "public": true
-  },
   "nixpkgs": {
     "type": "tarball",
-    "url": "https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1133810.478c8314389e/nixexprs.tar.xz?lastModified=1796090349&rev=478c8314389ef60a6286b825d8ab363ab62f73bd",
-    "rev": "478c8314389ef60a6286b825d8ab363ab62f73bd",
-    "narHash": "sha256-Nk+eBvdls+yiU9jMbA5oNgWcqnMhd3heBx+e1hha4UI=",
-    "lastModified": 1796090349,
+    "url": "https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1135301.9166c1c574e3/nixexprs.tar.xz?lastModified=1796307004&rev=9166c1c574e359658c018c4a8a852ded7e553a18",
+    "rev": "9166c1c574e359658c018c4a8a852ded7e553a18",
+    "narHash": "sha256-wy405DRaPEGhNwaBtRLZQCSsyqvfelMXIAlUyd0pJ8w=",
+    "lastModified": 1796307004,
     "patched": {
-      "path": "/nix/store/c03cb94k5ys30r9bzam1nm0bhqrlrs7n-source",
-      "narHash": "sha256-Bv6Bkn6p48h92sIlbLcw/dlwaNtZaM1dPq145LkDLrk=",
-      "lastModified": 1796090349,
+      "path": "/nix/store/hjc6b6yzmqz1nv90hnwgw0bhmk44jjx9-source",
+      "narHash": "sha256-pZzupivxl6wG2gZx7PT52XDIXLWQpSDU9X013T8m5vY=",
+      "lastModified": 1796307004,
       "patches": [
         {
           "source": "https://github.com/NixOS/nixpkgs/pull/595036",
           "url": "https://github.com/NixOS/nixpkgs/pull/595036",
           "file": "patches/nixpkgs/pr-595036.patch",
-          "sha256": "fc989169f4fd572da5a2fcf9e2531aed7a54701b5676cfc358781a93b55c68fd",
-          "head": "47a9e2eef6ec508b6a28d6e49c23efbe23461806"
+          "sha256": "8b114c03fcd10da6342d50210f5652e56d3685b18a8042a729066bcb1978fd09",
+          "head": "1a6745a00a03dc1e4118c15056441461c44bbc86"
+        },
+        {
+          "source": "https://github.com/NixOS/nixpkgs/pull/576743",
+          "url": "https://github.com/NixOS/nixpkgs/pull/576743",
+          "file": "patches/nixpkgs/pr-576743.patch",
+          "sha256": "0ea47c385c578f048df688db41a8df594a70283d5632c9f85c89dbb2bbc0b81e",
+          "head": "3a45e154320d63f3f939040e8e5b3cdacb353879"
         }
       ],
-      "diff": "3ea0851a14f9cc301430b04668d9913d60db35bfe7de83b57c052017f3d7362a"
+      "diff": "e4a03e5d8a8be304b0b2335f05f506ef48c9ae4ff7bf8ed44068fe607f9b9c9e"
     }
   },
   "nord-tmux": {
@@ -76,9 +74,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "nix-wrapper-modules",
-    "rev": "435c4e34a9408a7d07dc9704f92ebea82b17862f",
-    "narHash": "sha256-pXv3E8ei4Hsd1l3NottmyyRiLNwCrBXjzN39jmhu2Ms=",
-    "lastModified": 1796137493,
+    "rev": "acb68df0aab906f1200454e76e7ee0d2447d071a",
+    "narHash": "sha256-rRhyS2CChFzN92stuexJ88aUs2oYT/7KVMqiwCQHZqM=",
+    "lastModified": 1796515603,
     "public": true
   }
 }

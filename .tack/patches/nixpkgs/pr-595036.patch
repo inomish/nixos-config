@@ -16,10 +16,10 @@ index 136bd6ef46454a..f940fc05b88c8a 100644
      githubId = 180068;
 diff --git a/pkgs/by-name/ni/nightcap/package.nix b/pkgs/by-name/ni/nightcap/package.nix
 new file mode 100644
-index 00000000000000..ee1fae2c097166
+index 00000000000000..c59305ee408744
 --- /dev/null
 +++ b/pkgs/by-name/ni/nightcap/package.nix
-@@ -0,0 +1,129 @@
+@@ -0,0 +1,119 @@
 +{
 +  lib,
 +  stdenv,
@@ -29,8 +29,7 @@ index 00000000000000..ee1fae2c097166
 +  lld,
 +  ninja,
 +  pkg-config,
-+  vulkan-headers,
-+  makeWrapper,
++  makeBinaryWrapper,
 +  capstone,
 +  curl,
 +  fontconfig,
@@ -47,14 +46,13 @@ index 00000000000000..ee1fae2c097166
 +  libpng,
 +  libsecret,
 +  libsoup_3,
-+  libutf8proc,
++  utf8proc,
 +  libyaml,
 +  minizip,
 +  nlohmann_json,
 +  openssl,
 +  sdl3,
 +  sdl3-ttf,
-+  vulkan-loader,
 +  webkitgtk_6_0,
 +  zlib,
 +}:
@@ -79,8 +77,7 @@ index 00000000000000..ee1fae2c097166
 +    lld
 +    ninja
 +    pkg-config
-+    vulkan-headers
-+    makeWrapper
++    makeBinaryWrapper
 +  ];
 +
 +  buildInputs = [
@@ -102,20 +99,16 @@ index 00000000000000..ee1fae2c097166
 +    libpng
 +    libsecret
 +    libsoup_3
-+    libutf8proc
++    utf8proc
 +    libyaml
 +    minizip
 +    nlohmann_json
 +    openssl
 +    sdl3
 +    sdl3-ttf
-+    vulkan-loader
 +    webkitgtk_6_0
 +    zlib
 +  ];
-+
-+  # nixpkgs installs the header we need under include/libutf8proc
-+  env.NIX_CFLAGS_COMPILE = "-I${libutf8proc}/include/libutf8proc";
 +
 +  cmakeFlags = [
 +    "-DCMAKE_BUILD_TYPE=Release"
@@ -127,21 +120,18 @@ index 00000000000000..ee1fae2c097166
 +  ];
 +
 +  postInstall = ''
-+    for binary in $out/bin/*; do
-+      wrapProgram "$binary" --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath finalAttrs.buildInputs} --prefix GIO_EXTRA_MODULES : "${glib-networking}/lib/gio/modules"
-+    done
++    rm $out/bin/mocktail
++    makeWrapper $out/lib/mocktail/mocktail $out/bin/mocktail \
++      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath finalAttrs.buildInputs} \
++      --prefix GIO_EXTRA_MODULES : "${glib-networking}/lib/gio/modules"
 +  '';
 +
-+  fixupPhase = ''
-+    install -Dm644 ${finalAttrs.src}/LICENSE "$out/share/licenses/${finalAttrs.pname}/LICENSE"
-+  '';
-+
-+  meta = with lib; {
++  meta = {
 +    description = "Android x86-64 Roblox compatibility runtime for Linux";
 +    homepage = "https://github.com/CoderDayton/nightcap";
 +    changelog = "https://github.com/CoderDayton/nightcap/releases/tag/v${finalAttrs.version}";
-+    license = licenses.asl20;
-+    platforms = platforms.linux;
++    license = lib.licenses.asl20;
++    platforms = lib.platforms.linux;
 +    maintainers = with lib.maintainers; [
 +      inomish
 +      coderdayton

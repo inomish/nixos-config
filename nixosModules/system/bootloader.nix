@@ -15,6 +15,6 @@
     };
     kernelParams = lib.mkIf flakeConfig.isLaptop ["amdgpu.dcdebugmask=0x10"];
 
-    kernelPackages = pkgs.linuxPackages_latest;
+    kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
   };
 }
