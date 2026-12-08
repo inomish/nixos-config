@@ -37,10 +37,10 @@ in {
           "url" = "https://open.spotify.com/";
         }
         {
-          "custom_name" = "Cinny";
+          "custom_name" = "Sable";
           "create_desktop_shortcut" = true;
           "default_launch_container" = "window";
-          "url" = "https://app.cinny.in/";
+          "url" = "https://app.sable.moe/rooms";
         }
         {
           "custom_name" = "Fluxer";
