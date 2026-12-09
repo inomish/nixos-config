@@ -37,6 +37,7 @@ in {
       ../../programs/nautilus.nix
       ../../programs/fish.nix
       ../../programs/gamedev.nix
+      ../../programs/gpu-screen-recorder.nix
     ];
   };
 }

@@ -1,7 +1,7 @@
 diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
 --- a/maintainers/maintainer-list.nix
 +++ b/maintainers/maintainer-list.nix
-@@ -5810,6 +5810,11 @@
+@@ -5816,6 +5816,11 @@
      email = "jupiter@m.rdis.dev";
      name = "Scott Little";
    };

@@ -33,6 +33,7 @@ in {
       ../../programs/tailscale.nix
       ../../programs/tmux.nix
       ../../programs/gamedev.nix
+      ../../programs/gpu-screen-recorder.nix
       {
         services.flatpak.enable = true;
       }
