@@ -1,19 +1,32 @@
 {
   "$declared": {
     "cachyos": "github:xddxdd/nix-cachyos-kernel",
+    "fish-helix": "github:nomoruni/fish-helix/fish48-compat-and-linewise",
     "hjem": "github:feel-co/hjem",
     "kitty-nord": "github:connorholyday/nord-kitty",
     "nixpkgs": "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.xz",
-    "nord-tmux": "github:nordtheme/tmux",
     "wrapper-modules": "github:nix-community/nix-wrapper-modules"
   },
   "cachyos": {
     "type": "github",
     "owner": "xddxdd",
     "repo": "nix-cachyos-kernel",
-    "rev": "b1a0c978e67b5f91f017e675e1c3a95745c439a0",
-    "narHash": "sha256-jJp58foFiXcN1+u5uNfvxn5+GL/gi9+PvAY7rDlqvHI=",
-    "lastModified": 1796785475,
+    "rev": "8f75e02b229d6989da52defc3906ff184a4d86cb",
+    "narHash": "sha256-JfFKAuh2HHpODI8FXany/+Gz+SHrrCNvFiWJAO6LV2o=",
+    "lastModified": 1796887118,
+    "public": true
+  },
+  "fish-helix": {
+    "type": "github",
+    "owner": "nomoruni",
+    "repo": "fish-helix",
+    "rev": "baa556bbfdd2cd91945a86a010e5c222b6cffa4f",
+    "narHash": "sha256-Vje+GIaC/PlBCWPNtR8wdPMvhYiJHEXopMyqt4rpEQI=",
+    "lastModified": 1787512985,
+    "archive": {
+      "hash": "sha256-J4SF4Tbmma/yTdRN8xgs4Fhyjf0OKAYy+Q91S9QM2G0=",
+      "outHash": "sha256-/hDhfLWANto3lvhOPfhx5d6R3tS/64gU2Oi1Mx4pXNM="
+    },
     "public": true
   },
   "hjem": {
@@ -35,14 +48,14 @@
   },
   "nixpkgs": {
     "type": "tarball",
-    "url": "https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1136551.81aaf405385a/nixexprs.tar.xz?lastModified=1796459985&rev=81aaf405385a4a2b475fa9983647adf5e057f87b",
-    "rev": "81aaf405385a4a2b475fa9983647adf5e057f87b",
-    "narHash": "sha256-+2kT6bjR0z5bCswO6UMaAQu2JEJRCdq3rh2vPLXcG0g=",
-    "lastModified": 1796459985,
+    "url": "https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1138872.9215894a320d/nixexprs.tar.xz?lastModified=1796739320&rev=9215894a320ddc5c43b6bae70a5aee66b7fe061a",
+    "rev": "9215894a320ddc5c43b6bae70a5aee66b7fe061a",
+    "narHash": "sha256-/x8d4PRON8Hla+QqnVZEWD9ltn1/F8QF506et/fsdSc=",
+    "lastModified": 1796739320,
     "patched": {
-      "path": "/nix/store/s19v888wa43rashmqswwj4d1h3caj1n5-source",
-      "narHash": "sha256-zhf8PNiK42OTyOXqaIrnX1GkZ0gVmFTUR49eChp1+hM=",
-      "lastModified": 1796459985,
+      "path": "/nix/store/2irsqpyr2mny6phwspsxgcmgiyymgrfj-source",
+      "narHash": "sha256-WkjxCutl28eI4HF7lLyJxXHSOKcpi/rXjqAenhLS91s=",
+      "lastModified": 1796739320,
       "patches": [
         {
           "source": "https://github.com/NixOS/nixpkgs/pull/595036",
@@ -59,16 +72,8 @@
           "head": "3a45e154320d63f3f939040e8e5b3cdacb353879"
         }
       ],
-      "diff": "0d8aed297bd04ace48d34e69cdc124676f635bf0055ba3553b87ffe27abc8f62"
+      "diff": "fcceb3331eea008dbbdf8a3c9a518b303c9501efea52267f28882a19ba86d785"
     }
-  },
-  "nord-tmux": {
-    "type": "github",
-    "owner": "nordtheme",
-    "repo": "tmux",
-    "rev": "f7b6da07ab55fe32ee5f7d62da56d8e5ac691a92",
-    "narHash": "sha256-mcmVYNWOUoQLiu4eM/EUudRg67Gcou13xuC6zv9aMKA=",
-    "lastModified": 1683146574
   },
   "wrapper-modules": {
     "type": "github",

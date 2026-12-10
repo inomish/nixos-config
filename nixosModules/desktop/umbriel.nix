@@ -1,5 +1,6 @@
 {
   flakeConfig,
+  inputs,
   pkgs,
   ...
 }: {
@@ -7,7 +8,20 @@
     ./noctalia/noctalia.nix
   ];
 
-  programs.umbriel.enable = true;
+  programs.umbriel = {
+    enable = true;
+    package = inputs.wrapper-modules.wrappers.umbriel.wrap {
+      inherit pkgs;
+      "config.toml".path = "${pkgs.linkFarm "umbriel-config" {
+        "config.toml" = ./umbriel/config.toml;
+        "keybinds.toml" = ./umbriel/keybinds.toml;
+        "outputs.toml" =
+          if flakeConfig.isLaptop
+          then ./umbriel/outputs-laptop.toml
+          else ./umbriel/outputs.toml;
+      }}/config.toml";
+    };
+  };
 
   environment.systemPackages = with pkgs; [
     polkit_gnome
@@ -55,6 +69,7 @@
     networkmanager.enable = true;
     hostName = flakeConfig.networking.hostName;
     firewall.enable = true;
+    nameservers = ["9.9.9.9" "1.1.1.1"];
   };
 
   programs.dconf = {
@@ -95,34 +110,6 @@
         monospace = ["ProFont Nerd Font"];
         sansSerif = ["ProFont Nerd Font"];
         serif = ["ProFont Nerd Font"];
-      };
-    };
-  };
-
-  hjem = {
-    clobberByDefault = true;
-    users."${flakeConfig.username}" = {
-      user = "${flakeConfig.username}";
-      directory = "/home/${flakeConfig.username}";
-      files = {
-        ".config/umbriel/config.toml" = {
-          source = ./umbriel/config.toml;
-          type = "copy";
-          permissions = "0644";
-        };
-        ".config/umbriel/keybinds.toml" = {
-          source = ./umbriel/keybinds.toml;
-          type = "copy";
-          permissions = "0644";
-        };
-        ".config/umbriel/outputs.toml" = {
-          source =
-            if flakeConfig.isLaptop
-            then ./umbriel/outputs-laptop.toml
-            else ./umbriel/outputs.toml;
-          type = "copy";
-          permissions = "0644";
-        };
       };
     };
   };

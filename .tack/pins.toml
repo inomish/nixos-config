@@ -39,9 +39,9 @@ url = "github:nix-community/nix-wrapper-modules"
 url = "github:connorholyday/nord-kitty"
 type = "fetch"
 
-[inputs.nord-tmux]
-url = "github:nordtheme/tmux"
-type = "fetch"
-
 [inputs.cachyos]
 url = "github:xddxdd/nix-cachyos-kernel"
+
+[inputs.fish-helix]
+url = "github:nomoruni/fish-helix/fish48-compat-and-linewise"
+type = "fetch"

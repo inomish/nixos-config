@@ -25,6 +25,8 @@ in {
     hunk
   ];
 
+  hjem.clobberByDefault = true;
+
   hjem.users."${flakeConfig.username}".files =
     {
       ".claude/settings.json" = {

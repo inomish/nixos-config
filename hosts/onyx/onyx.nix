@@ -30,8 +30,6 @@ in {
       ../../programs/claude/module.nix
       ../../programs/git.nix
       ../../programs/fish.nix
-      ../../programs/tailscale.nix
-      ../../programs/tmux.nix
       ../../programs/gamedev.nix
       ../../programs/gpu-screen-recorder.nix
       {

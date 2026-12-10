@@ -30,10 +30,8 @@ in {
       ../../programs/mitos/module.nix
       ../../programs/minecraft.nix
       ../../programs/git.nix
-      ../../programs/tailscale.nix
       ../../programs/claude/module.nix
       ../../programs/roblox.nix
-      ../../programs/tmux.nix
       ../../programs/nautilus.nix
       ../../programs/fish.nix
       ../../programs/gamedev.nix

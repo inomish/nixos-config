@@ -1,15 +1,8 @@
 {
   flakeConfig,
-  pkgs,
+  inputs,
   ...
-}: let
-  fish-helix = pkgs.fetchFromGitHub {
-    owner = "nomoruni";
-    repo = "fish-helix";
-    rev = "baa556bbfdd2cd91945a86a010e5c222b6cffa4f";
-    hash = "sha256-Vje+GIaC/PlBCWPNtR8wdPMvhYiJHEXopMyqt4rpEQI=";
-  };
-in {
+}: {
   programs.fish = {
     enable = true;
 
@@ -24,17 +17,13 @@ in {
       end 
 
       function hx
-        if test -n "$TMUX"
-          command ms $argv
-        else
-          tmux new-session ms
-        end
+        command ms $argv
       end
 
       function fish_mode_prompt
       end
 
-      set -p fish_function_path ${fish-helix}/functions
+      set -p fish_function_path ${inputs.fish-helix}/functions
       set -g fish_key_bindings fish_helix_key_bindings
 
       bind -M default l forward-char
