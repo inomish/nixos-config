@@ -36,3 +36,9 @@ A-k = "page_cursor_half_up"
 [keys.select]
 A-j = "page_cursor_half_down"
 A-k = "page_cursor_half_up"
+
+[keys.normal.space]
+i = "search_picker_in_current_buffer"
+
+[keys.select.space]
+i = "search_picker_in_current_buffer"

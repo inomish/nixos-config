@@ -18,6 +18,8 @@
     enable = true;
   };
 
+  environment.systemPackages = [pkgs.nix-index];
+
   nix = {
     channel.enable = false;
     package = pkgs.lixPackageSets.stable.lix;

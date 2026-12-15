@@ -2,6 +2,7 @@
 "Mod+T" = "spawn kitty"
 "Mod+Q" = "window-close"
 "Mod" = "overview-toggle"
+"Mod+A" = "overview-toggle"
 
 "Mod+O" = "spawn noctalia msg panel-toggle control-center 1"  
 "Mod+Space" = "spawn noctalia msg panel-toggle launcher"

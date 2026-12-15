@@ -1,6 +1,7 @@
 {
   flakeConfig,
   inputs,
+  lib,
   pkgs,
   ...
 }: {
@@ -29,7 +30,13 @@
     adwaita-icon-theme
     bibata-cursors
     brightnessctl
+    nautilus
   ];
+
+  programs.gpu-screen-recorder = {
+    enable = true;
+    ui.enable = true;
+  };
 
   services.gnome.gnome-keyring.enable = true;
 
@@ -65,12 +72,6 @@
       pulse.enable = true;
     };
   };
-  networking = {
-    networkmanager.enable = true;
-    hostName = flakeConfig.networking.hostName;
-    firewall.enable = true;
-    nameservers = ["9.9.9.9" "1.1.1.1"];
-  };
 
   programs.dconf = {
     enable = true;
@@ -89,13 +90,22 @@
     ];
   };
 
-  xdg.portal = {
-    enable = true;
-    config.common.default = ["gnome"];
-    extraPortals = [
-      pkgs.xdg-desktop-portal-gnome
-      pkgs.xdg-desktop-portal-gtk
-    ];
+  xdg = {
+    portal = {
+      enable = true;
+      config.common.default = ["gnome"];
+      extraPortals = [
+        pkgs.xdg-desktop-portal-gnome
+        pkgs.xdg-desktop-portal-gtk
+      ];
+    };
+    mime.removedAssociations = lib.genAttrs [
+      "image/png"
+      "image/gif"
+      "image/jpeg"
+      "image/bmp"
+      "image/webp"
+    ] (_: "aseprite.desktop");
   };
 
   fonts = {

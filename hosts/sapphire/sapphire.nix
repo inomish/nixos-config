@@ -32,10 +32,11 @@ in {
       ../../programs/git.nix
       ../../programs/claude/module.nix
       ../../programs/roblox.nix
-      ../../programs/nautilus.nix
+      ../../programs/luciole.nix
       ../../programs/fish.nix
       ../../programs/gamedev.nix
-      ../../programs/gpu-screen-recorder.nix
+      ../../programs/tealdeer.nix
+      ../../programs/teams.nix
     ];
   };
 }

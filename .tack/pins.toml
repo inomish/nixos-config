@@ -45,3 +45,9 @@ url = "github:xddxdd/nix-cachyos-kernel"
 [inputs.fish-helix]
 url = "github:nomoruni/fish-helix/fish48-compat-and-linewise"
 type = "fetch"
+
+[inputs.luciole]
+url = "github:noctalia-dev/luciole"
+
+[inputs.rusty-teams]
+url = "github:danieldaeschle/rusty-teams"

@@ -7,6 +7,7 @@ files = [
 [general]
 autostart = [
   "noctalia",
+  "gsr-ui launch-daemon"
 ]
 mod_key = "Super"
 xwayland = true
@@ -22,6 +23,8 @@ corner_radius = 0
 background_blur = false
 zoom = 0.15
 shortcut_keys = "invbwruo"
+close_buttons = false
+titles = false
 
 [input.touchpad]
 natural_scroll = true

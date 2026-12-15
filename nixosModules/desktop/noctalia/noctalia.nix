@@ -13,19 +13,20 @@
     recommendedServices.enable = true;
     systemd.enable = true;
   };
-  environment.systemPackages = with pkgs; [
-    gpu-screen-recorder
-    gnome-network-displays
-  ];
 
-  networking.networkmanager.enable = true;
-
-  networking.firewall = {
-    allowedTCPPorts = [7236 7250 53317];
-    allowedUDPPorts = [7236 5353 53317];
+  services.displayManager.noctalia-greeter = {
+    enable = true;
+    settings = {
+      cursor.size = 24;
+      keyboard.layout = "us";
+      cursorTheme = {
+        package = pkgs.bibata-cursors;
+        name = "Bibata-Modern-Classic";
+      };
+    };
   };
 
   environment.etc."wallpaper.png" = {
-    source = ./blue.png;
+    source = ./lightblue.png;
   };
 }

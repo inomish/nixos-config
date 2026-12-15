@@ -4,9 +4,9 @@
     ./nix.nix
     ./timezone.nix
     ./user.nix
+    ./networking.nix
     {
       nixpkgs.config.allowUnfree = true;
-      systemd.services."NetworkManager-wait-online".enable = false;
       hardware.bluetooth.enable = true;
     }
   ];
