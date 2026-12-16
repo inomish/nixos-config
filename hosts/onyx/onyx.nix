@@ -26,12 +26,11 @@ in {
       ../../programs/mitos/module.nix
       ../../programs/chromium.nix
       ../../programs/kitty.nix
-      ../../programs/nautilus.nix
       ../../programs/claude/module.nix
       ../../programs/git.nix
       ../../programs/fish.nix
       ../../programs/gamedev.nix
-      ../../programs/gpu-screen-recorder.nix
+      ../../programs/teams.nix
       {
         services.flatpak.enable = true;
       }
