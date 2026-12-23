@@ -2,7 +2,8 @@
   flakeConfig,
   lib,
   ...
-}: {
+}:
+{
   systemd.services."NetworkManager-wait-online".enable = lib.mkForce false;
 
   services.openssh = {
@@ -23,10 +24,16 @@
 
   networking.firewall = {
     enable = true;
-    allowedTCPPorts = [22];
+    allowedTCPPorts = [ 22 ];
   };
 
-  boot.blacklistedKernelModules = ["dccp" "sctp" "rds" "tipc" "usb_storage"];
+  boot.blacklistedKernelModules = [
+    "dccp"
+    "sctp"
+    "rds"
+    "tipc"
+    "usb_storage"
+  ];
 
   boot.kernel.sysctl = {
     "fs.protected_fifos" = 2;

@@ -3,7 +3,8 @@
   lib,
   pkgs,
   ...
-}: {
+}:
+{
   programs.noctalia = {
     enable = true;
     package = inputs.wrapper-modules.wrappers.noctalia.wrap {

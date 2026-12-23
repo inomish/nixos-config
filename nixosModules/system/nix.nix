@@ -4,7 +4,8 @@
   lib,
   flakeConfig,
   ...
-}: {
+}:
+{
   nix.settings = {
     warn-dirty = false;
     experimental-features = [
@@ -18,7 +19,7 @@
     enable = true;
   };
 
-  environment.systemPackages = [pkgs.nix-index];
+  environment.systemPackages = [ pkgs.nix-index ];
 
   nix = {
     channel.enable = false;

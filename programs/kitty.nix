@@ -3,7 +3,8 @@
   pkgs,
   lib,
   ...
-}: let
+}:
+let
   kittyWrapped = inputs.wrapper-modules.wrappers.kitty.wrap {
     inherit pkgs;
     settings = {
@@ -25,42 +26,44 @@
       inactive_border_color = "#2e3440";
       enabled_layouts = "splits";
     };
-    keybindings =
-      {
-        "ctrl+shift+enter" = "no_op";
+    keybindings = {
+      "ctrl+shift+enter" = "no_op";
 
-        "ctrl+shift+h" = "no_op";
-        "ctrl+shift+l" = "no_op";
+      "ctrl+shift+h" = "no_op";
+      "ctrl+shift+l" = "no_op";
 
-        "ctrl+shift+t" = "no_op";
+      "ctrl+shift+t" = "no_op";
 
-        "f12>f12" = "send_key f12";
+      "f12>f12" = "send_key f12";
 
-        "f12>u" = "launch --location=vsplit --cwd=current";
-        "f12>v" = "launch --location=hsplit --cwd=current";
+      "f12>u" = "launch --location=vsplit --cwd=current";
+      "f12>v" = "launch --location=hsplit --cwd=current";
 
-        "f12>n" = "next_tab";
-        "f12>p" = "previous_tab";
-        "f12>c" = "new_tab";
+      "f12>n" = "next_tab";
+      "f12>p" = "previous_tab";
+      "f12>c" = "new_tab";
 
-        "f12>w" = "close_window";
+      "f12>w" = "close_window";
 
-        "f12>h" = "neighboring_window left";
-        "f12>j" = "neighboring_window bottom";
-        "f12>k" = "neighboring_window top";
-        "f12>l" = "neighboring_window right";
+      "f12>h" = "neighboring_window left";
+      "f12>j" = "neighboring_window bottom";
+      "f12>k" = "neighboring_window top";
+      "f12>l" = "neighboring_window right";
 
-        "f12>shift+h" = "resize_window narrower 5";
-        "f12>shift+j" = "resize_window shorter 5";
-        "f12>shift+k" = "resize_window taller 5";
-        "f12>shift+l" = "resize_window wider 5";
-      }
-      // builtins.listToAttrs (map (n: {
+      "f12>shift+h" = "resize_window narrower 5";
+      "f12>shift+j" = "resize_window shorter 5";
+      "f12>shift+k" = "resize_window taller 5";
+      "f12>shift+l" = "resize_window wider 5";
+    }
+    // builtins.listToAttrs (
+      map (n: {
         name = "f12>${toString n}";
         value = "goto_tab ${toString n}";
-      }) (lib.range 1 9));
+      }) (lib.range 1 9)
+    );
   };
-in {
+in
+{
   environment.systemPackages = [
     kittyWrapped
     pkgs.wl-clipboard

@@ -6,48 +6,68 @@
   lib,
   modulesPath,
   ...
-}: {
+}:
+{
   imports = [
     (modulesPath + "/installer/scan/not-detected.nix")
   ];
 
-  boot.initrd.availableKernelModules = ["nvme" "xhci_pci" "sdhci_pci"];
-  boot.initrd.kernelModules = [];
-  boot.kernelModules = ["kvm-amd"];
-  boot.extraModulePackages = [];
+  boot.initrd.availableKernelModules = [
+    "nvme"
+    "xhci_pci"
+    "sdhci_pci"
+  ];
+  boot.initrd.kernelModules = [ ];
+  boot.kernelModules = [ "kvm-amd" ];
+  boot.extraModulePackages = [ ];
 
   fileSystems."/" = {
     device = "/dev/disk/by-uuid/871008d7-20d5-41ef-97d4-f78a93fd4a4a";
     fsType = "btrfs";
-    options = ["subvol=@root" "compress=zstd:3"];
+    options = [
+      "subvol=@root"
+      "compress=zstd:3"
+    ];
   };
 
   fileSystems."/nix" = {
     device = "/dev/disk/by-uuid/871008d7-20d5-41ef-97d4-f78a93fd4a4a";
     fsType = "btrfs";
-    options = ["subvol=@nix" "compress=zstd:3"];
+    options = [
+      "subvol=@nix"
+      "compress=zstd:3"
+    ];
   };
 
   fileSystems."/.snapshots" = {
     device = "/dev/disk/by-uuid/871008d7-20d5-41ef-97d4-f78a93fd4a4a";
     fsType = "btrfs";
-    options = ["subvol=@snapshots" "compress=zstd:3"];
+    options = [
+      "subvol=@snapshots"
+      "compress=zstd:3"
+    ];
   };
 
   fileSystems."/home" = {
     device = "/dev/disk/by-uuid/871008d7-20d5-41ef-97d4-f78a93fd4a4a";
     fsType = "btrfs";
-    options = ["subvol=@home" "compress=zstd:3"];
+    options = [
+      "subvol=@home"
+      "compress=zstd:3"
+    ];
   };
 
   fileSystems."/boot" = {
     device = "/dev/disk/by-uuid/4807-2A07";
     fsType = "vfat";
-    options = ["fmask=0077" "dmask=0077"];
+    options = [
+      "fmask=0077"
+      "dmask=0077"
+    ];
   };
 
   swapDevices = [
-    {device = "/dev/disk/by-uuid/8709a088-536a-4af6-bd85-07e951b57459";}
+    { device = "/dev/disk/by-uuid/8709a088-536a-4af6-bd85-07e951b57459"; }
   ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";

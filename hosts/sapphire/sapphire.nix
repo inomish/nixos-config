@@ -2,7 +2,8 @@
   inputs,
   self,
   ...
-}: let
+}:
+let
   flakeConfig = {
     flakePath = "/home/simon/Documents/nixos-config";
     stateVersion = "25.11";
@@ -11,10 +12,18 @@
     isLaptop = false;
   };
   wlib = inputs.wrapper-modules.lib;
-in {
+in
+{
   nixosConfigurations.sapphire = {
     system = "x86_64-linux";
-    specialArgs = {inherit inputs self flakeConfig wlib;};
+    specialArgs = {
+      inherit
+        inputs
+        self
+        flakeConfig
+        wlib
+        ;
+    };
     modules = [
       ./hardware.nix
 
@@ -37,6 +46,7 @@ in {
       ../../programs/gamedev.nix
       ../../programs/tealdeer.nix
       ../../programs/teams.nix
+      ../../programs/tailscale.nix
     ];
   };
 }

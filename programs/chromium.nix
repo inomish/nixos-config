@@ -1,6 +1,8 @@
-{pkgs, ...}: let
+{ pkgs, ... }:
+let
   webstore = "https://clients2.google.com/service/update2/crx?prodversion=999.0.0.0";
-in {
+in
+{
   programs.chromium = {
     enable = true;
 
@@ -51,5 +53,5 @@ in {
       ];
     };
   };
-  environment.systemPackages = [pkgs.brave-origin];
+  environment.systemPackages = [ pkgs.brave-origin ];
 }

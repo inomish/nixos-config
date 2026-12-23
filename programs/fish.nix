@@ -2,7 +2,8 @@
   flakeConfig,
   inputs,
   ...
-}: {
+}:
+{
   programs.fish = {
     enable = true;
 

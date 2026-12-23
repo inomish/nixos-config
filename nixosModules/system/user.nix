@@ -2,8 +2,10 @@
   flakeConfig,
   pkgs,
   ...
-}: let
-in {
+}:
+let
+in
+{
   users = {
     mutableUsers = true;
     users."${flakeConfig.username}" = {

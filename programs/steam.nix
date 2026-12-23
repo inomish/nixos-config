@@ -2,16 +2,27 @@
   inputs,
   pkgs,
   ...
-}: {
-  imports = [
-    inputs.cachyos.nixosModules.cachyos-eac
-    inputs.cachyos.nixosModules.epic-eac
-  ];
+}:
+{
+  imports = [ inputs.cachyos.nixosModules.cachyos-eac ];
+  nixpkgs.overlays = [ inputs.cachyos.overlays.pinned ];
 
-  nixpkgs.overlays = [inputs.cachyos.overlays.pinned];
+  cachyos-eac = {
+    enable = true;
+    enableBootloader = true;
+  };
 
-  cachyos-eac.enable = true;
-  services.epic-eac.enable = true;
+  specialisation.eac.configuration = {
+    imports = [
+      inputs.cachyos.nixosModules.epic-eac
+    ];
+
+    services.epic-eac.enable = true;
+
+    environment.systemPackages = [
+      pkgs.epic-games-launcher
+    ];
+  };
 
   programs.steam = {
     enable = true;
@@ -19,5 +30,8 @@
     dedicatedServer.openFirewall = true;
   };
 
-  environment.systemPackages = with pkgs; [gale epic-games-launcher];
+  environment.systemPackages = with pkgs; [
+    gale
+    heroic
+  ];
 }

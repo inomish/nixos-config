@@ -2,7 +2,8 @@
   inputs,
   self,
   ...
-}: let
+}:
+let
   flakeConfig = {
     flakePath = "/home/simon/Documents/nixos-config";
     stateVersion = "25.11";
@@ -10,10 +11,11 @@
     networking.hostName = "onyx";
     isLaptop = true;
   };
-in {
+in
+{
   nixosConfigurations.onyx = {
     system = "x86_64-linux";
-    specialArgs = {inherit inputs self flakeConfig;};
+    specialArgs = { inherit inputs self flakeConfig; };
     modules = [
       ./hardware.nix
 

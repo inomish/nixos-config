@@ -2,7 +2,8 @@
   inputs,
   pkgs,
   ...
-}: {
+}:
+{
   environment.systemPackages = [
     (inputs.wrapper-modules.wrappers.tealdeer.wrap {
       inherit pkgs;

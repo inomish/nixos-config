@@ -2,9 +2,10 @@
   pkgs,
   inputs,
   ...
-}: {
+}:
+{
   environment.systemPackages = with pkgs; [
-    (import ./default.nix {inherit pkgs inputs;})
+    (import ./default.nix { inherit pkgs inputs; })
 
     # Go
     gopls
@@ -20,7 +21,7 @@
 
     # Nix
     nixd
-    alejandra
+    nixfmt
 
     # Web
     svelte-language-server

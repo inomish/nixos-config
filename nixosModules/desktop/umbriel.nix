@@ -4,7 +4,8 @@
   lib,
   pkgs,
   ...
-}: {
+}:
+{
   imports = [
     ./noctalia/noctalia.nix
   ];
@@ -13,14 +14,14 @@
     enable = true;
     package = inputs.wrapper-modules.wrappers.umbriel.wrap {
       inherit pkgs;
-      "config.toml".path = "${pkgs.linkFarm "umbriel-config" {
-        "config.toml" = ./umbriel/config.toml;
-        "keybinds.toml" = ./umbriel/keybinds.toml;
-        "outputs.toml" =
-          if flakeConfig.isLaptop
-          then ./umbriel/outputs-laptop.toml
-          else ./umbriel/outputs.toml;
-      }}/config.toml";
+      "config.toml".path = "${
+        pkgs.linkFarm "umbriel-config" {
+          "config.toml" = ./umbriel/config.toml;
+          "keybinds.toml" = ./umbriel/keybinds.toml;
+          "outputs.toml" =
+            if flakeConfig.isLaptop then ./umbriel/outputs-laptop.toml else ./umbriel/outputs.toml;
+        }
+      }/config.toml";
     };
   };
 
@@ -50,7 +51,7 @@
 
   systemd.user.services.polkit-gnome-authentication-agent = {
     description = "Polkit gnome Authentication Agent";
-    wantedBy = ["graphical-session.target"];
+    wantedBy = [ "graphical-session.target" ];
     serviceConfig = {
       ExecStart = "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1";
       Restart = "on-failure";
@@ -61,7 +62,7 @@
     keyd = {
       enable = true;
       keyboards.default = {
-        ids = ["*"];
+        ids = [ "*" ];
         settings.main.capslock = "f12";
       };
     };
@@ -93,7 +94,7 @@
   xdg = {
     portal = {
       enable = true;
-      config.common.default = ["gnome"];
+      config.common.default = [ "gnome" ];
       extraPortals = [
         pkgs.xdg-desktop-portal-gnome
         pkgs.xdg-desktop-portal-gtk
@@ -117,9 +118,9 @@
     fontconfig = {
       enable = true;
       defaultFonts = {
-        monospace = ["ProFont Nerd Font"];
-        sansSerif = ["ProFont Nerd Font"];
-        serif = ["ProFont Nerd Font"];
+        monospace = [ "ProFont Nerd Font" ];
+        sansSerif = [ "ProFont Nerd Font" ];
+        serif = [ "ProFont Nerd Font" ];
       };
     };
   };
